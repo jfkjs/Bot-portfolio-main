@@ -49,7 +49,7 @@ Skills: {skills}
 @bot.message_handler(commands=['start'])
 def start_command(message):
     bot.send_message(message.chat.id, """Привет! Я бот-менеджер проектов
-Помогу тебе сохранить твои проекты и информацию о них!) 
+Помогу тебе сохранить твои проекты и информацию о них!.😀😫🤐🍟) 
 """)
     info(message)
     

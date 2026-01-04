@@ -7,6 +7,12 @@ statuses = [ (_,) for _ in (['На этапе проектирования', 'В
 class DB_Manager:
     def __init__(self, database):
         self.database = database
+    def new_table(self):
+        conn = sqlite3.connect(self.database)
+        with conn:
+            alter_query = f"ALTER TABLE projects ADD COLUMN photo text"
+            conn.execute(alter_query)
+     
 
     def create_tables(self):
         conn = sqlite3.connect(self.database)
@@ -124,5 +130,5 @@ WHERE project_name=? AND user_id=?
 
 if __name__ == '__main__':
     manager = DB_Manager(DATABASE)
-    manager.create_tables()
-    manager.default_insert()
+   # manager.create_tables()
+    manager.new_table()
